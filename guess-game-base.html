@@ -1,0 +1,106 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Guess Game</title>
+    <link rel="stylesheet" href="guesss-game.css" />
+  </head>
+  <body>
+    <div class="main-container">
+      <h2>Guess Game</h2>
+      <div style="margin-bottom: 10px">
+        Guess a number between 1 - 20, you have 5 chances.
+      </div>
+      <div class="input">
+        <div><input type="text" id="guess-value" name="guess-value" onkeydown="handleKey(event)" /></div>
+        <div>
+          <button id="guess-btn" onclick="makeGuess()">Guess!</button>
+          <button id="restart-btn" onclick="restartGame()">Restart</button>
+        </div>
+      </div>
+      <hr />
+      <div id="attempt-text" style="margin-bottom: 10px">
+        Attempt <span id="attempt">0</span>/5
+      </div>
+      <div id="result"></div>
+    </div>
+
+    <script>
+      var targetNumber = 0;
+      var attempts = 0;
+      var maxAttempts = 5;
+
+      function isNumeric(value) {
+        return !isNaN(value) && value.toString().trim() !== "";
+      }
+
+      function initPage() {
+        document.getElementById("guess-value").value = "";
+        document.getElementById("guess-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "inline-block";
+        document.getElementById("attempt").textContent = "0";
+        document.getElementById("result").textContent = "";
+      }
+
+      function restartGame() {
+        targetNumber = Math.floor(Math.random() * 20) + 1;
+        attempts = 0;
+
+        document.getElementById("guess-value").value = "";
+        document.getElementById("guess-btn").style.display = "inline-block";
+        document.getElementById("restart-btn").style.display = "none";
+        document.getElementById("attempt").textContent = "0";
+        document.getElementById("result").textContent = "";
+        document.getElementById("guess-value").focus();
+      }
+
+      function handleKey(event) {
+        if (event.key === "Enter") {
+          if (document.getElementById("guess-btn").style.display !== "none") {
+            makeGuess();
+          } else {
+            restartGame();
+          }
+        }
+      }
+
+      function makeGuess() {
+        var input = document.getElementById("guess-value").value;
+
+        if (!isNumeric(input)) {
+          return;
+        }
+
+        var guess = parseInt(input);
+        attempts++;
+
+        document.getElementById("attempt").textContent = attempts;
+
+        if (guess === targetNumber) {
+          document.getElementById("result").textContent = "You WIN!";
+          endGame();
+        } else if (attempts >= maxAttempts) {
+          if (guess > targetNumber) {
+            document.getElementById("result").textContent = guess + " is too high. You LOSE!";
+          } else {
+            document.getElementById("result").textContent = guess + " is too low. You LOSE!";
+          }
+          endGame();
+        } else if (guess > targetNumber) {
+          document.getElementById("result").textContent = guess + " is too high";
+        } else {
+          document.getElementById("result").textContent = guess + " is too low";
+        }
+
+        document.getElementById("guess-value").value = "";
+        document.getElementById("guess-value").focus();
+      }
+
+      function endGame() {
+        document.getElementById("guess-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "inline-block";
+      }
+
+      initPage();
+    </script>
+  </body>
+</html>
